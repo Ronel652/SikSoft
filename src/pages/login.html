@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061630">
+  <meta name="description" content="Connectez-vous à votre espace Siksoft pour suivre vos projets.">
+  <title>Connexion | Siksoft</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/pages/login.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-visual" aria-label="Siksoft, votre espace projet">
+      <a class="auth-brand" href="/"><img src="/assets/images/logo-siksoft.svg" alt="Siksoft" width="160" height="45"></a>
+      <div class="auth-visual-copy"><p class="eyebrow">Un espace, vos projets</p><h1>Votre projet avance.<br><span>Gardez le cap.</span></h1><p>Retrouvez les étapes, les nouvelles et les livrables partagés par notre équipe.</p></div>
+      <img class="auth-visual-art" src="/assets/images/hero-innovation.svg" alt="Illustration de technologies numériques" width="1200" height="760">
+      <a class="auth-back-link" href="/">← Retour au site Siksoft</a>
+    </section>
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div class="auth-panel-inner">
+        <a class="auth-mobile-brand" href="/"><img src="/assets/images/logo-siksoft.svg" alt="Siksoft" width="145" height="40"></a>
+        <p class="section-kicker"><span></span> Espace sécurisé</p>
+        <h2 id="login-title">Bon retour</h2>
+        <p class="auth-intro">Connectez-vous pour accéder à votre espace projet.</p>
+        <form class="auth-form" id="login-form">
+          <div class="form-row"><label for="login-email">Adresse e-mail</label><input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+          <div class="form-row"><label for="login-password">Mot de passe</label><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="200"></div>
+          <p class="auth-help auth-forgot"><a href="/pages/reset-password.html">Mot de passe oublié ?</a></p>
+          <button class="button button-blue" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+          <p class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+        <p class="auth-help">Vous êtes nouveau ? <a href="/pages/register.html">Créer un espace client</a></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="../js/modules/auth/login.js"></script>
+</body>
+</html>

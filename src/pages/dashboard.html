@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+  <meta name="description" content="Suivez l’avancement de vos projets Siksoft.">
+  <title>Mon espace | Siksoft</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/pages/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <aside class="dashboard-sidebar">
+    <a class="dashboard-brand" href="/" aria-label="Siksoft, accueil">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><strong>Siksoft</strong><small>Espace client</small></span>
+    </a>
+    <nav class="dashboard-nav" aria-label="Navigation de l’espace client">
+      <p class="nav-label">Principal</p>
+      <a class="nav-item is-active" href="#overview"><span aria-hidden="true">▦</span>Vue d’ensemble</a>
+      <a class="nav-item" href="#projects"><span aria-hidden="true">▱</span>Mes projets</a>
+      <a class="nav-item" href="#requests"><span aria-hidden="true">＋</span>Mes demandes</a>
+      <a class="nav-item" href="#messages"><span aria-hidden="true">▱</span>Messages</a>
+      <a class="nav-item" href="#invoices"><span aria-hidden="true">▤</span>Factures</a>
+      <a class="nav-item" href="#documents"><span aria-hidden="true">▤</span>Mes documents</a>
+      <p class="nav-label nav-label-account">Compte</p>
+      <a class="nav-item" href="#account-settings"><span aria-hidden="true">◉</span>Mon compte</a>
+    </nav>
+    <div class="sidebar-support">
+      <strong>Besoin d’aide ?</strong>
+      <p>Notre équipe est là pour vous accompagner.</p>
+      <a href="#requests">Faire une demande <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+
+  <div class="dashboard-shell">
+    <header class="dashboard-topbar">
+      <div><strong>Vue d’ensemble</strong><span>Espace client <b>/</b> Dashboard</span></div>
+      <div class="topbar-user">
+        <a class="notification-link" href="#messages" aria-label="Consulter les notifications et messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></svg><span id="notification-count" hidden></span></a>
+        <span class="user-avatar" id="dashboard-avatar">…</span>
+        <span class="user-label"><strong id="dashboard-user-name">Chargement…</strong><small id="dashboard-role-label">Compte client</small></span>
+        <button class="topbar-logout" id="logout-button" type="button">Se déconnecter</button>
+      </div>
+    </header>
+
+    <main class="dashboard-content" id="overview">
+      <section class="dashboard-welcome">
+        <div><h1>Bonjour, <span id="dashboard-name">…</span> !</h1><p id="dashboard-description">Voici un aperçu de vos projets chez Siksoft.</p></div>
+        <a class="contact-action" href="#requests"><span aria-hidden="true">＋</span> Nouvelle demande</a>
+      </section>
+
+      <section class="stats-grid" aria-label="Résumé de vos projets">
+        <article class="stat-card"><div><strong class="stat-number" id="active-project-count">—</strong><span class="stat-label">Projets en cours</span><small>Suivis par notre équipe</small></div><span class="stat-icon stat-blue" aria-hidden="true">▱</span></article>
+        <article class="stat-card"><div><strong class="stat-number" id="completed-project-count">—</strong><span class="stat-label">Projets livrés</span><small>Terminés avec succès</small></div><span class="stat-icon stat-green" aria-hidden="true">✓</span></article>
+        <article class="stat-card"><div><strong class="stat-number" id="pending-request-count">—</strong><span class="stat-label">Demandes en attente</span><small>En attente de traitement</small></div><span class="stat-icon stat-orange" aria-hidden="true">◷</span></article>
+        <article class="stat-card"><div><strong class="stat-number" id="unpaid-invoice-count">—</strong><span class="stat-label">Factures impayées</span><small>À régler</small></div><span class="stat-icon stat-purple" aria-hidden="true">▤</span></article>
+      </section>
+
+      <section class="dashboard-panel" id="projects" aria-labelledby="projects-title">
+        <div class="panel-heading"><div><h2 id="projects-title">Mes projets</h2><p>Avancement et prochaines étapes</p></div><a href="#projects" class="panel-link">Tous les projets <span aria-hidden="true">→</span></a></div>
+        <div id="dashboard-notice" class="dashboard-notice" role="status" aria-live="polite">Chargement de votre espace…</div>
+        <div id="dashboard-projects" class="dashboard-projects" aria-label="Liste de vos projets"></div>
+      </section>
+
+      <section class="dashboard-panel documents-panel" id="documents" aria-labelledby="documents-title">
+        <div class="panel-heading"><div><h2 id="documents-title">Documents partagés</h2><p>Les livrables associés à vos projets</p></div></div>
+        <div id="dashboard-documents" class="documents-content"><p class="muted-empty">Vos documents apparaîtront ici lorsqu’ils seront disponibles.</p></div>
+      </section>
+      <section class="dashboard-panel client-only-panel" id="requests" aria-labelledby="requests-title">
+        <div class="panel-heading"><div><h2 id="requests-title">Mes demandes</h2><p>Suivez vos demandes de service et d’assistance</p></div></div>
+        <form class="client-form" id="request-form">
+          <label>Type de demande<select name="serviceType" required><option value="site web">Site web</option><option value="application mobile">Application mobile</option><option value="logiciel">Logiciel</option><option value="maintenance">Maintenance</option><option value="conseil informatique">Conseil informatique</option><option value="assistance">Assistance</option></select></label>
+          <label>Objet<input name="subject" maxlength="180" required placeholder="Comment pouvons-nous vous aider ?"></label>
+          <label class="form-wide">Description<textarea name="message" rows="3" minlength="10" maxlength="5000" required placeholder="Décrivez votre besoin (10 caractères minimum)."></textarea></label>
+          <div class="form-wide form-actions"><button class="client-submit" type="submit">Envoyer la demande</button><p class="inline-feedback" role="status" aria-live="polite"></p></div>
+        </form>
+        <div id="client-requests" class="client-record-list"><p class="muted-empty">Chargement de vos demandes…</p></div>
+      </section>
+      <section class="dashboard-panel client-only-panel" id="messages" aria-labelledby="messages-title">
+        <div class="panel-heading"><div><h2 id="messages-title">Messages avec l’équipe</h2><p>Échangez avec Siksoft au sujet de vos projets</p></div></div>
+        <div id="client-messages" class="message-thread" aria-live="polite"><p class="muted-empty">Chargement de vos messages…</p></div>
+        <form class="client-form message-form" id="message-form">
+          <label>Projet<select name="projectId" id="message-project"><option value="">Question générale</option></select></label>
+          <label class="message-input-label">Votre message<input name="message" maxlength="4000" required placeholder="Écrivez votre message…"></label>
+          <button class="client-submit" type="submit">Envoyer</button>
+          <p class="inline-feedback form-wide" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="dashboard-panel client-only-panel" id="invoices" aria-labelledby="invoices-title">
+        <div class="panel-heading"><div><h2 id="invoices-title">Factures et paiements</h2><p>Consultez les factures associées à votre compte</p></div></div>
+        <div id="client-invoices" class="client-record-list"><p class="muted-empty">Chargement de vos factures…</p></div>
+      </section>
+      <section class="dashboard-panel client-only-panel" id="activity" aria-labelledby="activity-title">
+        <div class="panel-heading"><div><h2 id="activity-title">Activité récente</h2><p>Les dernières mises à jour de votre espace</p></div></div>
+        <div id="client-activity" class="activity-list"><p class="muted-empty">Chargement de votre activité…</p></div>
+      </section>
+      <section class="dashboard-panel" id="account-settings" aria-labelledby="profile-title">
+        <div class="panel-heading"><div><h2 id="profile-title">Profil et paramètres</h2><p>Modifiez vos coordonnées et votre mot de passe</p></div></div>
+        <form class="client-form" id="profile-form">
+          <label>Nom complet<input name="name" maxlength="120" required></label>
+          <label>Adresse e-mail<input name="email" type="email" maxlength="254" required></label>
+          <label>Téléphone<input name="phone" type="tel" maxlength="40"></label>
+          <label>Entreprise<input name="company" maxlength="160"></label>
+          <div class="form-wide form-actions"><button class="client-submit" type="submit">Enregistrer le profil</button><p class="inline-feedback" role="status" aria-live="polite"></p></div>
+        </form>
+        <form class="client-form password-form" id="password-form">
+          <h3 class="form-wide">Changer le mot de passe</h3>
+          <label>Mot de passe actuel<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+          <label>Nouveau mot de passe<input name="newPassword" type="password" autocomplete="new-password" minlength="12" required><small>12 caractères minimum.</small></label>
+          <div class="form-wide form-actions"><button class="client-submit" type="submit">Modifier le mot de passe</button><p class="inline-feedback" role="status" aria-live="polite"></p></div>
+        </form>
+      </section>
+      <footer class="dashboard-footer">© Siksoft · <a href="#requests">Une question ? Contactez notre équipe.</a></footer>
+    </main>
+  </div>
+  <script type="module" src="../js/modules/dashboard/dashboard.js"></script>
+</body>
+</html>

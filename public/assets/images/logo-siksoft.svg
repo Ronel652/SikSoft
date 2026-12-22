@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" role="img" aria-labelledby="title">
+  <title id="title">Siksoft</title>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35d5ff"/><stop offset="1" stop-color="#0875ff"/></linearGradient></defs>
+  <path fill="url(#g)" d="M47 6 94 22 70 44 47 37 29 52 55 59 91 47 69 74 25 91 2 77 27 56 48 64 62 55 36 48 2 58 25 29z"/>
+  <path fill="#fff" d="M110 31h12v38h-12zm2-15h8q3 0 3 3v4q0 3-3 3h-8q-3 0-3-3v-4q0-3 3-3zm35 15h13v9h-13v16q0 4 4 4h9v9h-11q-14 0-14-13V40h-8v-9h8V19h12zm39 39q-10 0-16-6t-6-16q0-9 6-15t15-6q9 0 14 6t5 15v4h-28q2 10 12 10 6 0 12-4l4 7q-7 5-18 5zm-10-25h17q-1-10-8-10t-9 10z"/>
+  <path fill="url(#g)" d="M218 31h12v6q4-7 12-7 9 0 12 7 5-7 14-7 14 0 14 17v22h-12V49q0-9-6-9-7 0-7 9v20h-12V49q0-9-6-9-7 0-7 9v20h-12zm84-1q11 0 17 6t6 16q0 10-6 16t-17 6q-11 0-17-6t-6-16q0-10 6-16t17-6zm0 10q-11 0-11 12t11 12q11 0 11-12t-11-12zm35-9h10v-5q0-14 15-14h8v9h-6q-5 0-5 5v5h11v9h-11v29h-12V40h-10zm47 0h13v9h-13v16q0 4 4 4h9v9h-11q-14 0-14-13V40h-8v-9h8V19h12z"/>
+</svg>

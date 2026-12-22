@@ -1,0 +1,28 @@
+.site-header { position: sticky; z-index: 20; top: 0; color: #fff; background: rgb(4 17 39 / 96%); border-bottom: 1px solid rgb(255 255 255 / 7%); backdrop-filter: blur(18px); }
+.container { width: min(var(--container-width), calc(100% - 48px)); margin-inline: auto; }
+.header-inner { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 26px; }
+.brand { display: inline-flex; flex: 0 0 auto; align-items: center; }
+.brand img { width: 148px; height: auto; }
+.main-nav { display: flex; align-items: center; gap: clamp(16px, 2.3vw, 32px); }
+.nav-link { position: relative; padding: 9px 0; color: #d7e3f7; font-size: .91rem; font-weight: 600; transition: color .2s ease; }
+.nav-link:hover, .nav-link:focus-visible, .nav-link.is-active { color: #4bbdff; }
+.nav-link.is-active::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--color-blue); content: ""; }
+.menu-toggle { display: none; }
+.mobile-register-link { display: none; }
+.skip-link { position: fixed; z-index: 50; top: 10px; left: 10px; padding: 10px 14px; transform: translateY(-160%); border-radius: 8px; color: var(--color-ink); background: #fff; }
+.skip-link:focus { transform: translateY(0); }
+
+@media (max-width: 860px) {
+  .header-inner { min-height: 72px; gap: 16px; }
+  .menu-toggle { display: grid; width: 44px; height: 44px; place-content: center; gap: 5px; margin-left: auto; border: 1px solid rgb(255 255 255 / 18%); border-radius: 12px; background: transparent; cursor: pointer; }
+  .menu-toggle span { width: 19px; height: 2px; border-radius: 2px; background: #fff; transition: transform .2s ease, opacity .2s ease; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .main-nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 12px 24px 20px; background: #061630; border-bottom: 1px solid rgb(255 255 255 / 12%); }
+  .main-nav.is-open { display: flex; flex-direction: column; }
+  .nav-link { padding: 12px 0; }
+  .mobile-register-link { display: block; }
+  .nav-link.is-active::after { right: auto; width: 34px; }
+  .header-cta { display: none; }
+}

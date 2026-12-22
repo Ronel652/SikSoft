@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light;
+  --font-family-base: "DM Sans", Arial, sans-serif;
+  --color-ink: #091a36;
+  --color-muted: #5d6c83;
+  --color-blue: #0788f9;
+  --color-cyan: #24caff;
+  --color-orange: #ff9414;
+  --color-navy: #061630;
+  --color-navy-light: #0a2450;
+  --color-surface: #f6f9ff;
+  --color-white: #fff;
+  --container-width: 1220px;
+  --radius-card: 18px;
+  --shadow-card: 0 14px 40px rgb(12 44 90 / 8%);
+}

@@ -1,0 +1,24 @@
+Développe l'espace utilisateur (client) de la plateforme Siksoft.
+
+L'utilisateur doit pouvoir :
+
+1. **Inscription et authentification :** créer un compte (nom, prénom, email unique, téléphone, mot de passe), vérifier son email si nécessaire, se connecter, se déconnecter et réinitialiser son mot de passe.
+2. **Tableau de bord :** consulter ses statistiques (projets actifs, projets terminés, demandes en attente, factures impayées) et ses activités récentes.
+3. **Projets :** consulter ses projets, leurs détails, leur progression, leurs étapes, leur statut et télécharger les livrables disponibles.
+4. **Demandes :** soumettre une demande de service (site web, application mobile, logiciel, maintenance, conseil informatique), consulter son état, la modifier ou l'annuler si autorisé.
+5. **Messagerie :** envoyer et recevoir des messages avec l'équipe Siksoft, consulter ses conversations et recevoir des notifications.
+6. **Facturation :** consulter et télécharger ses factures PDF, consulter leur statut et effectuer des paiements via les moyens disponibles.
+7. **Documents :** consulter et télécharger les documents associés à son compte.
+8. **Profil et paramètres :** consulter et modifier ses informations personnelles, changer son mot de passe, gérer ses préférences et consulter son historique.
+9. **Support :** envoyer une demande d'assistance.
+
+**Règles essentielles :**
+- Toute personne doit pouvoir s'inscrire librement depuis le site.
+- Chaque adresse email doit être unique.
+- Sécuriser les mots de passe avec un hachage adapté.
+- Protéger les routes privées par authentification.
+- Un utilisateur ne peut accéder qu'à ses propres données (projets, demandes, messages, factures et documents).
+- L'inscription et la récupération du mot de passe doivent être accessibles sans connexion.
+- Prévoir des validations de formulaires, des messages d'erreur et de succès, ainsi qu'une interface responsive.
+
+Respecte l'architecture, les technologies et la charte graphique déjà utilisées dans le projet Siksoft. Avant toute modification, analyse le code existant et réutilise les composants disponibles. Implémente les fonctionnalités de manière cohérente sans casser les fonctionnalités existantes.

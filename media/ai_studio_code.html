@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siksoft — Espace client | Vue d'ensemble</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sidebar-bg: #101B35;
+      --sidebar-hover: rgba(255, 255, 255, 0.06);
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #DBEAFE;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --orange: #F59E0B;
+      --orange-soft: #FEF3C7;
+      --red: #EF4444;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border: #E2E8F0;
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ================= LEFT SIDEBAR ================= */
+    .sidebar {
+      width: 240px;
+      min-width: 240px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: var(--sidebar-bg);
+      color: #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px 18px;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 11.5px;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-group {
+      margin-bottom: 18px;
+    }
+
+    .nav-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #64748B;
+      padding: 0 12px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      margin-bottom: 2px;
+    }
+
+    .nav-item svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-item:hover {
+      background-color: var(--sidebar-hover);
+      color: #FFFFFF;
+    }
+
+    .nav-item.active {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+    }
+
+    .nav-item.active svg {
+      opacity: 1;
+    }
+
+    .support-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .support-card h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .support-card p {
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .support-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .support-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* ================= MAIN WRAPPER ================= */
+    .main-wrapper {
+      margin-left: 240px;
+      width: calc(100% - 240px);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ================= TOP NAVIGATION BAR ================= */
+    .topbar {
+      height: 66px;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 320px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: #94A3B8;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px 0 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background-color: #F8FAFC;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: #94A3B8;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background-color: var(--red);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFFFFF;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 12px;
+      border-left: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563EB, #1E40AF);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .user-meta .name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .user-meta .role {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* ================= CONTENT AREA ================= */
+    .content {
+      padding: 22px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 1680px;
+    }
+
+    /* 3. Main Dashboard Header */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .dashboard-header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .dashboard-header p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: 1px solid var(--primary);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.24);
+    }
+
+    /* 4. Four Statistics Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stat-info .stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-info .stat-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .stat-info .stat-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .icon-blue { background: var(--primary-soft); color: var(--primary); }
+    .icon-green { background: var(--green-soft); color: var(--green); }
+    .icon-orange { background: var(--orange-soft); color: var(--orange); }
+
+    /* Generic Card */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 18px 22px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* 5. Project Tracking Section */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.5fr 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 16px;
+      border: 1px solid #EEF2F6;
+      border-radius: 11px;
+      background-color: #FAFBFD;
+    }
+
+    .project-main h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .project-main p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    .badge-blue { background-color: var(--primary-soft); color: var(--primary); }
+    .badge-green { background-color: var(--green-soft); color: var(--green); }
+    .badge-orange { background-color: var(--orange-soft); color: #D97706; }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background-color: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .fill-blue { background-color: var(--primary); }
+    .fill-green { background-color: var(--green); }
+    .fill-orange { background-color: var(--orange); }
+
+    .progress-pct {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .project-date {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .project-date span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 6 & 7. Two-Column Section */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: relative;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      position: relative;
+    }
+
+    .timeline-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background-color: #F1F5F9;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .timeline-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .timeline-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .timeline-text strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Team Messages */
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background-color: #F8FAFC;
+      border: 1px solid #EEF2F6;
+    }
+
+    .msg-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .msg-avatar-marie { background: linear-gradient(135deg, #2563EB, #60A5FA); }
+    .msg-avatar-tech { background: linear-gradient(135deg, #0F172A, #334155); }
+
+    .msg-body {
+      flex: 1;
+    }
+
+    .msg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+
+    .msg-sender {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .msg-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .msg-preview {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* 8. Recent Invoices */
+    .invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .invoice-table th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background-color: #F8FAFC;
+    }
+
+    .invoice-table td {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .invoice-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .invoice-ref {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .invoice-amount {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-24 12 12)"></ellipse>
+            <path d="M12 3a14 14 0 0 1 0 18"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Siksoft</h1>
+          <span>Espace client</span>
+        </div>
+      </div>
+
+      <div class="nav-scroll">
+        <div class="nav-group">
+          <div class="nav-label">Principal</div>
+          <a href="#" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+            Vue d'ensemble
+          </a>
+          <a href="#" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            Mes projets
+          </a>
+          <a href="#" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            Mes demandes
+          </a>
+          <a href="#" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Messages
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Gestion</div>
+          <a href="#" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            Factures et paiements
+          </a>
+          <a href="#" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            Mes documents
+          </a>
+          <a href="#" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Historique
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Compte</div>
+          <a href="#" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Mon profil
+          </a>
+          <a href="#" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Paramètres
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="support-card">
+      <h4>Besoin d'aide ?</h4>
+      <p>Notre équipe est là pour vous.</p>
+      <a href="#" class="support-btn">Contacter le support</a>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-wrapper">
+
+    <!-- 2. TOP NAVIGATION BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2>Vue d'ensemble</h2>
+        <div class="breadcrumb">Espace client / Dashboard</div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" placeholder="Rechercher un projet, un document..." />
+        </div>
+
+        <button class="icon-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span class="notif-badge">3</span>
+        </button>
+
+        <button class="icon-btn" aria-label="Aide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+
+        <div class="user-profile">
+          <div class="avatar">JD</div>
+          <div class="user-meta">
+            <span class="name">Jean Dupont</span>
+            <span class="role">Client</span>
+          </div>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- 3. MAIN DASHBOARD HEADER -->
+      <section class="dashboard-header">
+        <div>
+          <h1>Bonjour, Jean !</h1>
+          <p>Voici un aperçu de vos activités et projets chez Siksoft.</p>
+        </div>
+        <div class="header-actions">
+          <a href="#" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Télécharger le rapport
+          </a>
+          <a href="#" class="btn btn-primary">
+            + Nouvelle demande
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. FOUR STATISTICS CARDS -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-number">03</div>
+            <div class="stat-label">Projets actifs</div>
+            <div class="stat-caption">+1 ce mois-ci</div>
+          </div>
+          <div class="stat-icon icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-number">08</div>
+            <div class="stat-label">Projets terminés</div>
+            <div class="stat-caption">Projets livrés avec succès</div>
+          </div>
+          <div class="stat-icon icon-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-number">02</div>
+            <div class="stat-label">Demandes en attente</div>
+            <div class="stat-caption">1 nouvelle demande</div>
+          </div>
+          <div class="stat-icon icon-orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-number">01</div>
+            <div class="stat-label">Facture à régler</div>
+            <div class="stat-caption">Échéance prochaine</div>
+          </div>
+          <div class="stat-icon icon-orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PROJECT TRACKING SECTION -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title">Mes projets récents</h3>
+          <a href="#" class="card-link">Voir tous les projets</a>
+        </div>
+
+        <div class="project-list">
+          <div class="project-row">
+            <div class="project-main">
+              <h4>EduLearn</h4>
+              <p>Plateforme e-learning</p>
+            </div>
+            <div>
+              <span class="badge badge-blue"><span class="badge-dot"></span>En développement</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill fill-blue" style="width: 75%;"></div>
+              </div>
+              <span class="progress-pct">75%</span>
+            </div>
+            <div class="project-date">
+              <span>Date de livraison</span>
+              20 décembre 2026
+            </div>
+          </div>
+
+          <div class="project-row">
+            <div class="project-main">
+              <h4>BizPro</h4>
+              <p>Application de gestion</p>
+            </div>
+            <div>
+              <span class="badge badge-green"><span class="badge-dot"></span>En validation</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill fill-green" style="width: 90%;"></div>
+              </div>
+              <span class="progress-pct">90%</span>
+            </div>
+            <div class="project-date">
+              <span>Date de livraison</span>
+              15 décembre 2026
+            </div>
+          </div>
+
+          <div class="project-row">
+            <div class="project-main">
+              <h4>HealthPlus</h4>
+              <p>Application de santé</p>
+            </div>
+            <div>
+              <span class="badge badge-orange"><span class="badge-dot"></span>En conception</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill fill-orange" style="width: 35%;"></div>
+              </div>
+              <span class="progress-pct">35%</span>
+            </div>
+            <div class="project-date">
+              <span>Date de livraison</span>
+              15 janvier 2027
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. RECENT ACTIVITY & 7. TEAM MESSAGES -->
+      <section class="two-col-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Activité récente</h3>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              </div>
+              <div class="timeline-text"><strong>Aujourd'hui</strong> — Mise à jour du projet EduLearn.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </div>
+              <div class="timeline-text"><strong>Hier</strong> — Nouveau message de l'équipe Siksoft.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon" style="color: #16A34A; background: #DCFCE7;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <div class="timeline-text"><strong>05 décembre</strong> — Validation d'une étape du projet BizPro.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon" style="color: #F59E0B; background: #FEF3C7;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              </div>
+              <div class="timeline-text"><strong>03 décembre</strong> — Dépôt d'une nouvelle facture.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Messages de l'équipe</h3>
+            <a href="#" class="card-link">Voir tous les messages</a>
+          </div>
+          <div class="messages-list">
+            <div class="message-item">
+              <div class="msg-avatar msg-avatar-marie">M</div>
+              <div class="msg-body">
+                <div class="msg-top">
+                  <span class="msg-sender">Marie — Équipe Siksoft</span>
+                  <span class="msg-time">Aujourd'hui, 10:45</span>
+                </div>
+                <p class="msg-preview">Bonjour Jean, la nouvelle version de votre plateforme est disponible pour validation.</p>
+              </div>
+            </div>
+
+            <div class="message-item">
+              <div class="msg-avatar msg-avatar-tech">ET</div>
+              <div class="msg-body">
+                <div class="msg-top">
+                  <span class="msg-sender">Équipe technique</span>
+                  <span class="msg-time">Hier, 16:20</span>
+                </div>
+                <p class="msg-preview">Nous avons terminé la première phase du développement.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. RECENT INVOICES SECTION -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title">Dernières factures</h3>
+          <a href="#" class="card-link">Voir toutes les factures</a>
+        </div>
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>Référence</th>
+              <th>Date</th>
+              <th>Montant</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="invoice-ref">FAC-2026-014</td>
+              <td>02/12/2026</td>
+              <td class="invoice-amount">150 000 FCFA</td>
+              <td><span class="badge badge-green"><span class="badge-dot"></span>Payée</span></td>
+            </tr>
+            <tr>
+              <td class="invoice-ref">FAC-2026-015</td>
+              <td>05/12/2026</td>
+              <td class="invoice-amount">75 000 FCFA</td>
+              <td><span class="badge badge-orange"><span class="badge-dot"></span>En attente</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

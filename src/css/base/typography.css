@@ -1,0 +1,16 @@
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-family-base);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.035em; }
+h1 { font-size: clamp(3.25rem, 6.5vw, 5.8rem); }
+h2 { font-size: clamp(2rem, 3.7vw, 3.15rem); }
+h3 { font-size: 1.22rem; }
+p { color: var(--color-muted); }
+a { text-decoration: none; }

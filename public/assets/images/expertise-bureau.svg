@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="title">
+ <title id="title">Poste de travail Siksoft</title>
+ <defs><linearGradient id="wall" x2="1" y2="1"><stop stop-color="#102653"/><stop offset=".55" stop-color="#07152d"/><stop offset="1" stop-color="#020b1a"/></linearGradient><linearGradient id="glow" x2="1"><stop stop-color="#078aff"/><stop offset=".5" stop-color="#22ddff"/><stop offset="1" stop-color="#1351ef"/></linearGradient><linearGradient id="desk" x2="0" y2="1"><stop stop-color="#194273"/><stop offset="1" stop-color="#06152c"/></linearGradient></defs>
+ <rect width="1000" height="620" rx="32" fill="url(#wall)"/><path d="M55 50h890v380H55z" fill="#061936" stroke="#137cff" stroke-width="5"/><path d="M82 79h836v327H82z" fill="#09162a"/><path d="M96 89h270v296H96z" fill="#0d3772" opacity=".8"/><path d="M385 88h514v299H385z" fill="#080f21"/><path d="M405 112h400v252H405z" fill="#0c1e3d"/><path d="M430 144h290M430 171h212M430 198h260M430 225h162" stroke="#1caeff" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+ <path d="M443 276h320M443 302h240M443 328h286" stroke="#59c5ff" stroke-width="6" stroke-linecap="round" opacity=".25"/>
+ <path d="m109 332 33-5 31-66 40 90 32-43 36 24 58-3v56H109z" fill="#06152c"/><path d="M64 430h870l65 86H4z" fill="url(#desk)" stroke="#288bff" stroke-width="4"/>
+ <rect x="315" y="225" width="370" height="220" rx="18" fill="#010711" stroke="#a1dfff" stroke-width="7"/><rect x="332" y="242" width="336" height="181" rx="7" fill="#071932"/><path d="M480 445h42l20 38h-82z" fill="#a4c9ec"/><path d="M433 483h137v14H433z" fill="#607da4"/>
+ <path d="m456 303 32 13-17 16-16-5-13 11 18 5 25-8-16 20-32 13-17-10 18-15 14 6 11-6-17-5-25 8 17-20z" fill="url(#glow)"/><text x="504" y="388" fill="#fff" font-family="Arial,sans-serif" font-size="34" font-weight="700" text-anchor="middle">Siksoft</text>
+ <path d="M330 525h350l-34 24H364z" fill="#041126" stroke="#34afff" stroke-width="3"/><path d="M750 510h123v11H750zm20 20h82v8h-82z" fill="#b6d9ff" opacity=".7"/>
+ <g><path d="M58 367q5-88 53-113 49 34 50 113" fill="#082a2c"/><path d="M42 362h122v110H42z" fill="#d9e9f8"/><path d="M30 472h145l-13 22H44z" fill="#8da8c6"/><path d="M73 362q-30-49-49-27 3 31 49 42m16-38q18-54 43-38-5 37-43 53m-3-30q-6-60 21-62 20 29-13 74" fill="#31a879"/></g>
+ <g><path d="M860 373q5-73 42-95 38 28 40 95" fill="#07504a"/><path d="M843 370h116v100H843z" fill="#e2efff"/></g>
+ <path d="M219 499q54-20 94 0v25H219z" fill="#0d1728" stroke="#4b9bff" stroke-width="3"/><circle cx="281" cy="505" r="6" fill="#22d8ff"/>
+</svg>
